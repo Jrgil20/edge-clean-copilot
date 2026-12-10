@@ -56,6 +56,10 @@ class ModelRecipe:
     num_train_epochs: int = 3
     warmup_ratio: float = 0.05
     weight_decay: float = 0.01
+    lr_scheduler: str = "constant"
+    gradient_checkpointing: bool = False
+    eval_dataset: Optional[str] = None
+    output_dir: Optional[str] = None
     
     # Hardware & Edge Quantization Hints
     recommended_quant: str = "Q4_K_M"

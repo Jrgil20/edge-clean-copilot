@@ -126,6 +126,17 @@ def parse_args() -> argparse.Namespace:
         help="Defensive CUDA memory fraction limit (0.0 to 1.0, default: 0.70 to preserve 30 percent for lab workloads)."
     )
     parser.add_argument(
+        "--max-steps",
+        type=int,
+        default=None,
+        help="Stop after N optimizer steps (smoke tests; skips final save/merge)."
+    )
+    parser.add_argument(
+        "--audit-masking",
+        action="store_true",
+        help="Print the unmasked label span of the first batch."
+    )
+    parser.add_argument(
         "--merge",
         action="store_true",
         help="Merge LoRA adapters into base model weights after training."
@@ -316,6 +327,10 @@ def train_loop(
     dry_run: bool = False,
     max_time_minutes: float = None,
     warmup_ratio: float = 0.0,
+    lr_scheduler: str = "constant",
+    max_steps: int = None,
+    eval_dataloader: Any = None,
+    save_epoch_fn: Any = None,
 ):
     """Executes native training loop with optional graceful time-capping."""
     import math
@@ -324,10 +339,15 @@ def train_loop(
     steps_per_epoch = max(1, math.ceil(len(dataloader) / grad_accum))
     total_steps = steps_per_epoch * epochs
     warmup_steps = int(total_steps * warmup_ratio)
-    scheduler = torch.optim.lr_scheduler.LambdaLR(
-        optimizer,
-        lambda s: 1.0 if warmup_steps == 0 else min(1.0, (s + 1) / warmup_steps),
-    )
+    def schedule(step_index: int) -> float:
+        if warmup_steps and step_index < warmup_steps:
+            return (step_index + 1) / warmup_steps
+        if lr_scheduler == "cosine":
+            progress = (step_index - warmup_steps) / max(1, total_steps - warmup_steps)
+            return 0.5 * (1.0 + math.cos(math.pi * min(1.0, progress)))
+        return 1.0
+
+    scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, schedule)
 
     model.train()
     step = 0
@@ -380,9 +400,30 @@ def train_loop(
                         f"Elapsed: {elapsed:.1f}s"
                     )
 
+            if max_steps and step >= max_steps:
+                print(f"\n[SMOKE] Reached max_steps={max_steps} at epoch {epoch+1}; stopping without final save.")
+                return
             if dry_run and step >= 1:
                 print(f"\n[OK] Dry-run verification completed successfully at step {step}.")
                 return
+
+        if eval_dataloader is not None:
+            model.eval()
+            eval_total = 0.0
+            eval_batches = 0
+            with torch.no_grad():
+                for eval_batch in eval_dataloader:
+                    outputs = model(
+                        input_ids=eval_batch["input_ids"].to(device),
+                        attention_mask=eval_batch["attention_mask"].to(device),
+                        labels=eval_batch["labels"].to(device),
+                    )
+                    eval_total += outputs.loss.item()
+                    eval_batches += 1
+            print(f"Eval epoch {epoch+1}/{epochs} | eval_loss: {eval_total / max(1, eval_batches):.4f}")
+            model.train()
+        if save_epoch_fn is not None:
+            save_epoch_fn(epoch + 1)
 
 
 def main():
@@ -470,6 +511,14 @@ def main():
         batch_size=batch_size,
     )
 
+    if args.audit_masking:
+        audit_batch = next(iter(dataloader))
+        audit_labels = audit_batch["labels"][0]
+        active = audit_labels != -100
+        print(f"Masking audit: active/total = {int(active.sum())}/{len(audit_labels)}")
+        print("first 30 active tokens:", tokenizer.decode(audit_batch['input_ids'][0][active][:30]))
+        print("last 30 active tokens:", tokenizer.decode(audit_batch['input_ids'][0][active][-30:]))
+
     # 5. Model Loading
     print(f"Loading base model: {model_id} (dtype: {torch_dtype})...")
     model = AutoModelForCausalLM.from_pretrained(
@@ -494,12 +543,39 @@ def main():
 
     model = get_peft_model(model, lora_config)
     model.print_trainable_parameters()
+    if recipe.gradient_checkpointing:
+        model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+        print("Gradient checkpointing enabled (use_reentrant=False).")
 
     optimizer = torch.optim.AdamW(
         [p for p in model.parameters() if p.requires_grad],
         lr=lr,
         weight_decay=recipe.weight_decay,
     )
+
+    eval_loader = None
+    if recipe.eval_dataset and not args.max_steps:
+        eval_loader = load_dataset(
+            recipe.eval_dataset,
+            tokenizer,
+            max_seq_len,
+            dry_run=False,
+            response_template=recipe.response_template,
+            merge_system_prompt=recipe.merge_system_prompt,
+            batch_size=1,
+        )
+
+    output_path = Path(args.output_dir or recipe.output_dir or "output")
+
+    def save_epoch(epoch_number: int) -> None:
+        target = output_path / f"epoch_{epoch_number}"
+        target.mkdir(parents=True, exist_ok=True)
+        model.save_pretrained(str(target))
+        tokenizer.save_pretrained(str(target))
+        print(f"Saved epoch {epoch_number} adapters to {target}")
+
+    if torch.cuda.is_available():
+        torch.cuda.reset_peak_memory_stats()
 
     # 8. Run Native Optimization Loop
     train_loop(
@@ -512,10 +588,20 @@ def main():
         dry_run=args.dry_run,
         max_time_minutes=args.max_time_minutes,
         warmup_ratio=recipe.warmup_ratio,
+        lr_scheduler=recipe.lr_scheduler,
+        max_steps=args.max_steps,
+        eval_dataloader=eval_loader,
+        save_epoch_fn=save_epoch,
     )
 
+    if torch.cuda.is_available():
+        print(f"Peak CUDA memory: {torch.cuda.max_memory_allocated() / 1e9:.1f} GB")
+    if args.max_steps:
+        print(f"\n[SMOKE] Completed {args.max_steps} steps; skipping final adapters and merge.")
+        return
+
     # 9. Save Trained LoRA Adapters
-    output_path = Path(args.output_dir)
+    output_path = Path(args.output_dir or recipe.output_dir)
     adapter_path = output_path / "lora_adapters"
     adapter_path.mkdir(parents=True, exist_ok=True)
 
