@@ -392,7 +392,7 @@ def train_loop(
                 optimizer.zero_grad()
                 step += 1
 
-                if step % 5 == 0 or dry_run:
+                if step % 5 == 0 or dry_run or (max_steps is not None and step <= max_steps):
                     current_lr = optimizer.param_groups[0]["lr"]
                     print(
                         f"Epoch [{epoch+1}/{epochs}] Step {step} | "
