@@ -6,7 +6,7 @@
 [![Modelo Base](https://img.shields.io/badge/Base-Qwen2.5--Coder--1.5B--Instruct-orange.svg)](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct)
 [![Cuantización](https://img.shields.io/badge/GGUF-Q4__K__M%20(~12%20tok%2Fs%20CPU)-purple.svg)](../training/convert_to_gguf.sh)
 [![Tests](https://img.shields.io/badge/Vitest-44%20en%20verde-brightgreen.svg)](../cli/tests/)
-[![Licencia](https://img.shields.io/badge/Licencia-Académica%20%2F%20MIT-lightgrey.svg)](README.md)
+[![Licencia](https://img.shields.io/badge/Licencia-Académica%20%2F%20MIT-lightgrey.svg)](../LICENSE)
 
 🌐 **[English version available →](../README.md)**
 
