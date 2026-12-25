@@ -137,6 +137,12 @@ def parse_args() -> argparse.Namespace:
         help="Print the unmasked label span of the first batch."
     )
     parser.add_argument(
+        "--dtype",
+        choices=["auto", "bfloat16", "float16", "float32"],
+        default="auto",
+        help="Override tensor precision (auto uses recipe dtype, falling back from bfloat16 to float16 on non-BF16 GPUs like T4)."
+    )
+    parser.add_argument(
         "--merge",
         action="store_true",
         help="Merge LoRA adapters into base model weights after training."
@@ -176,6 +182,21 @@ def merge_system_into_user(messages: List[Dict[str, str]]) -> List[Dict[str, str
             folded = True
         merged.append(message)
     return merged
+
+
+def resolve_torch_dtype_name(requested: str, cuda_available: bool, bf16_native: bool) -> str:
+    """Resolve precision dtype name safely across hardware generations.
+
+    On CUDA GPUs without native BF16 tensor cores (e.g. Colab T4, Turing sm_75),
+    fall back from bfloat16 to float16 instead of silently inflating memory to float32.
+    """
+    if not cuda_available:
+        return "float32"
+    if requested == "bfloat16":
+        return "bfloat16" if bf16_native else "float16"
+    if requested == "float16":
+        return "float16"
+    return "float32"
 
 
 def completion_labels(input_ids: List[int], response_token_ids: Optional[List[int]]) -> Optional[List[int]]:
@@ -486,13 +507,19 @@ def main():
     # Bound CPU threads so Grace CPU cores aren't saturated
     torch.set_num_threads(min(8, os.cpu_count() or 4))
 
-    # Precision resolution
-    if recipe.torch_dtype == "bfloat16" and torch.cuda.is_available() and torch.cuda.is_bf16_supported():
-        torch_dtype = torch.bfloat16
-    elif recipe.torch_dtype == "float16" and torch.cuda.is_available():
-        torch_dtype = torch.float16
-    else:
-        torch_dtype = torch.float32
+    # Precision resolution (respect --dtype override; avoid silent FP32 blowup on T4)
+    requested_dtype = recipe.torch_dtype if args.dtype == "auto" else args.dtype
+    cuda_available = torch.cuda.is_available()
+    bf16_native = False
+    if cuda_available:
+        cc_major, _ = torch.cuda.get_device_capability(0)
+        bf16_native = bool(torch.cuda.is_bf16_supported()) and cc_major >= 8
+    resolved_dtype_name = resolve_torch_dtype_name(requested_dtype, cuda_available, bf16_native)
+    if requested_dtype == "bfloat16" and resolved_dtype_name == "float16":
+        print("[WARN] GPU lacks native BF16 (e.g. T4 sm_75); falling back from bfloat16 to float16.")
+    if resolved_dtype_name == "float16" and recipe.architecture_family == "gemma2":
+        print("[WARN] Gemma-2 can overflow in float16 due to logit soft-capping; prefer L4/A100/Spark (bfloat16) or --dtype float32.")
+    torch_dtype = getattr(torch, resolved_dtype_name)
 
     # 3. Tokenizer Setup
     print(f"Loading tokenizer: {model_id}...")

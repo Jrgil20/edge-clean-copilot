@@ -154,6 +154,10 @@ python3 dataset/validate_dataset.py dataset/train.jsonl
 python3 dataset/audit_dataset.py --typecheck   # duplicates, leakage, truncation, any, tsc
 ```
 
+### 5.0 Training without the DGX Spark (Google Colab T4)
+
+Open [`notebooks/colab-workflow.ipynb`](notebooks/colab-workflow.ipynb) ([guide](notebooks/README.md)) to train `qwen2.5-coder-1.5b` (or `llama-3.2-3b`), export GGUF `Q4_K_M`, and optionally run the CAS benchmark on a free T4 GPU, persisting artifacts to Google Drive or Hugging Face Hub.
+
 ### 5.1 Refactor a file
 
 Requires `llama-server` running the GGUF (default `http://127.0.0.1:8080`), or `--mock` to test without a model. `bin/` must be on your `PATH`.

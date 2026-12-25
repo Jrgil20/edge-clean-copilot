@@ -102,5 +102,19 @@ class RecipeFlagTest(unittest.TestCase):
         self.assertFalse(load_recipe(recipes / "llama-3.2-3b.yaml").merge_system_prompt)
 
 
+class DtypeResolutionTest(unittest.TestCase):
+    def test_cpu_always_uses_float32(self):
+        self.assertEqual(tl.resolve_torch_dtype_name("bfloat16", cuda_available=False, bf16_native=False), "float32")
+        self.assertEqual(tl.resolve_torch_dtype_name("float16", cuda_available=False, bf16_native=False), "float32")
+
+    def test_bfloat16_uses_bfloat16_when_native_else_falls_back_to_float16(self):
+        self.assertEqual(tl.resolve_torch_dtype_name("bfloat16", cuda_available=True, bf16_native=True), "bfloat16")
+        self.assertEqual(tl.resolve_torch_dtype_name("bfloat16", cuda_available=True, bf16_native=False), "float16")
+
+    def test_explicit_float16_and_float32_are_respected_on_cuda(self):
+        self.assertEqual(tl.resolve_torch_dtype_name("float16", cuda_available=True, bf16_native=True), "float16")
+        self.assertEqual(tl.resolve_torch_dtype_name("float32", cuda_available=True, bf16_native=True), "float32")
+
+
 if __name__ == "__main__":
     unittest.main()
