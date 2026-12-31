@@ -164,5 +164,10 @@
       "text": "How it was built",
       "url": "#2-how-it-was-built-cold-staging-hot-burst"
     }
-  ]
+  ],
+  "places": {
+    "flow": "2. How it was built: \"Cold Staging, Hot Burst\"",
+    "metrics": "3. Measured results",
+    "code": "5.1 Refactor a file"
+  }
 }
