@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="372" viewBox="0 0 840 372" role="img" aria-label="Edge Clean Copilot: A small language model that runs offline and refactors TypeScript snippets toward Clean Architecture.">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="328" viewBox="0 0 840 328" role="img" aria-label="Edge Clean Copilot: A small language model that runs offline and refactors TypeScript snippets toward Clean Architecture.">
 <title>Edge Clean Copilot: A small language model that runs offline and refactors TypeScript snippets toward Clean Architecture.</title>
 <style>
 svg{font-family:'Segoe UI',Ubuntu,'Helvetica Neue',Arial,sans-serif}
@@ -7,7 +7,7 @@ svg{font-family:'Segoe UI',Ubuntu,'Helvetica Neue',Arial,sans-serif}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <g class="ui">
-<rect x=".5" y=".5" width="839" height="371" rx="10" fill="#08090c" stroke="#232833"/>
+<rect x=".5" y=".5" width="839" height="327" rx="10" fill="#08090c" stroke="#232833"/>
 <text class="key" style="animation-delay:0ms" x="44.0" y="66" font-size="13.0" fill="#a78bfa" font-family="Consolas,'DejaVu Sans Mono',Menlo,monospace">P</text>
 <text class="key" style="animation-delay:45ms" x="52.1" y="66" font-size="13.0" fill="#a78bfa" font-family="Consolas,'DejaVu Sans Mono',Menlo,monospace">r</text>
 <text class="key" style="animation-delay:90ms" x="60.1" y="66" font-size="13.0" fill="#a78bfa" font-family="Consolas,'DejaVu Sans Mono',Menlo,monospace">o</text>
@@ -38,22 +38,22 @@ svg{font-family:'Segoe UI',Ubuntu,'Helvetica Neue',Arial,sans-serif}
 <text class="key" style="animation-delay:1440ms" x="301.9" y="66" font-size="13.0" fill="#a78bfa" font-family="Consolas,'DejaVu Sans Mono',Menlo,monospace">r</text>
 <text class="key" style="animation-delay:1485ms" x="310.0" y="66" font-size="13.0" fill="#a78bfa" font-family="Consolas,'DejaVu Sans Mono',Menlo,monospace">s</text>
 <rect class="caret" x="322.0" y="55" width="7" height="14" fill="#a78bfa"/>
-<text x="44" y="118" font-size="38" fill="#f2f5f9" class="rise" font-weight="700">Edge Clean Copilot</text>
-<g class="rise" style="animation-delay:300ms"><text x="44" y="157.55" font-size="19" fill="#98a2b3">A small language model that runs</text></g>
-<g class="rise" style="animation-delay:460ms"><text x="44" y="185.1" font-size="19" fill="#98a2b3">offline and refactors TypeScript</text></g>
-<g class="rise" style="animation-delay:620ms"><text x="44" y="212.65" font-size="19" fill="#98a2b3">snippets toward Clean Architecture.</text></g>
+<text x="44" y="108" font-size="28" fill="#f2f5f9" class="rise" font-weight="700">Edge Clean Copilot</text>
+<g class="rise" style="animation-delay:300ms"><text x="44" y="144.65" font-size="17" fill="#98a2b3">A small language model that runs offline and</text></g>
+<g class="rise" style="animation-delay:460ms"><text x="44" y="169.3" font-size="17" fill="#98a2b3">refactors TypeScript snippets toward Clean</text></g>
+<g class="rise" style="animation-delay:620ms"><text x="44" y="193.95" font-size="17" fill="#98a2b3">Architecture.</text></g>
 <g class="grow">
-<rect x="44.0" y="324" width="401.4" height="5" fill="#3572a5"/>
-<rect x="445.4" y="324" width="144.3" height="5" fill="#3178c6"/>
-<rect x="589.7" y="324" width="101.3" height="5" fill="#e34c26"/>
-<rect x="691.0" y="324" width="105.0" height="5" fill="#4b5563"/>
+<rect x="44.0" y="280" width="401.4" height="5" fill="#3572a5"/>
+<rect x="445.4" y="280" width="144.3" height="5" fill="#3178c6"/>
+<rect x="589.7" y="280" width="101.3" height="5" fill="#e34c26"/>
+<rect x="691.0" y="280" width="105.0" height="5" fill="#4b5563"/>
 </g>
-<circle cx="48.0" cy="345" r="4" fill="#3572a5"/><text x="58" y="349" font-size="12" fill="#98a2b3">Python 53 %</text>
-<circle cx="236.0" cy="345" r="4" fill="#3178c6"/><text x="246" y="349" font-size="12" fill="#98a2b3">TypeScript 19 %</text>
-<circle cx="424.0" cy="345" r="4" fill="#e34c26"/><text x="434" y="349" font-size="12" fill="#98a2b3">HTML 13 %</text>
-<circle cx="612.0" cy="345" r="4" fill="#4b5563"/><text x="622" y="349" font-size="12" fill="#98a2b3">Other 14 %</text>
+<circle cx="48.0" cy="301" r="4" fill="#3572a5"/><text x="58" y="305" font-size="12" fill="#98a2b3">Python 53 %</text>
+<circle cx="236.0" cy="301" r="4" fill="#3178c6"/><text x="246" y="305" font-size="12" fill="#98a2b3">TypeScript 19 %</text>
+<circle cx="424.0" cy="301" r="4" fill="#e34c26"/><text x="434" y="305" font-size="12" fill="#98a2b3">HTML 13 %</text>
+<circle cx="612.0" cy="301" r="4" fill="#4b5563"/><text x="622" y="305" font-size="12" fill="#98a2b3">Other 14 %</text>
 </g>
-<svg x="440" y="18" width="382" height="286" viewBox="0 0 360 270">
+<svg x="472" y="16" width="324" height="243" viewBox="0 0 360 270">
 <style>@media (prefers-color-scheme:light){.art-lid{fill:#0f1218;stroke:#475063}.art-base{fill:#1a1f29;stroke:#475063}.art-edge{fill:#475063}.art-keys{stroke:#323947}.art-pad{fill:#232a36}}
 @keyframes art-k0{0%,2.0%{transform:translate(-63px,82px) rotate(12deg)}16.0%,76.0%{transform:none}88.0%,100%{transform:translate(-63px,82px) rotate(12deg)}}.art-b0{animation:art-k0 11s cubic-bezier(.6,0,.3,1) infinite}
 @keyframes art-k1{0%,2.9%{transform:translate(22px,82px) rotate(-36deg)}16.9%,76.5%{transform:none}88.5%,100%{transform:translate(22px,82px) rotate(-36deg)}}.art-b1{animation:art-k1 11s cubic-bezier(.6,0,.3,1) infinite}
