@@ -1,0 +1,168 @@
+{
+  "repo": "Jrgil20/edge-clean-copilot",
+  "lang": "en",
+  "accent": "violet",
+  "motif": "orbita",
+  "title": "Edge Clean Copilot",
+  "tagline": {
+    "text": "A small language model that runs offline and refactors TypeScript snippets toward Clean Architecture.",
+    "evidence": {
+      "file": "README.md",
+      "quote": "that runs offline as a GGUF file and refactors small TypeScript snippets toward Clean Architecture / DDD"
+    }
+  },
+  "badge": {
+    "text": "Proof of concept · 1.5B parameters",
+    "evidence": {
+      "file": "README.md",
+      "quote": "can a 1.5B-parameter model, fine-tuned on a small set of architecture examples"
+    }
+  },
+  "tour": [],
+  "terminal": [
+    {
+      "text": "clean-copilot refactor path/to/File.ts --diff",
+      "evidence": {
+        "file": "README.md",
+        "quote": "clean-copilot refactor path/to/File.ts --diff"
+      }
+    },
+    {
+      "text": "clean-copilot refactor path/to/File.ts --mock",
+      "evidence": {
+        "file": "README.md",
+        "quote": "clean-copilot refactor path/to/File.ts --mock"
+      }
+    }
+  ],
+  "flow": [
+    {
+      "title": "Seed examples",
+      "detail": "Written by hand on a laptop",
+      "evidence": {
+        "file": "README.md",
+        "quote": "Hand-written seed examples (ChatML)"
+      }
+    },
+    {
+      "title": "Teacher pairs",
+      "detail": "Qwen3-Coder-30B writes the training set",
+      "evidence": {
+        "file": "README.md",
+        "quote": "Teacher generation of training pairs (Qwen3-Coder-30B)"
+      }
+    },
+    {
+      "title": "LoRA",
+      "detail": "Fine-tuning capped at 15 minutes",
+      "evidence": {
+        "file": "README.md",
+        "quote": "LoRA fine-tuning, time-capped (--max-time-minutes 15)"
+      }
+    },
+    {
+      "title": "GGUF Q4_K_M",
+      "detail": "Quantized and served by llama-server",
+      "evidence": {
+        "file": "README.md",
+        "quote": "GGUF Q4_K_M served by llama-server"
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "label": "Architecture score, out of 100",
+      "before": {
+        "label": "Base model",
+        "value": 58.0
+      },
+      "after": {
+        "label": "Fine-tuned",
+        "value": 74.8
+      },
+      "max": 100,
+      "note": "It scores how code looks, not whether it compiles. An empty answer scores 50.",
+      "evidence": {
+        "file": "README.md",
+        "quote": "| **Composite CAS (100)** | **74.8** | **58.0** | **+16.8** |"
+      },
+      "note_evidence": {
+        "file": "README.md",
+        "quote": "An empty answer scores 50."
+      }
+    }
+  ],
+  "code": {
+    "title": "The Stripe client stops being created inside the class",
+    "before": {
+      "label": "Input: benchmark case",
+      "file": "evaluation/reports/spark-20261105T143540Z/cas/suite.jsonl",
+      "code": "import Stripe from 'stripe';\n\nexport class SubscriptionManager {\n  private stripe = new Stripe('sk_test_123', { apiVersion: '2023-10-16' });\n\n  async cancelCustomerSubscription(subId: string): Promise<void> {\n    await this.stripe.subscriptions.cancel(subId);\n  }\n}",
+      "mark": [
+        1,
+        4
+      ]
+    },
+    "after": {
+      "label": "Fine-tuned model, unedited excerpt",
+      "file": "evaluation/reports/spark-20261105T143540Z/cas/completions_ecc-ft.jsonl",
+      "code": "export class StripeSubscriptionManager implements ISubscriptionService {\n  constructor(private readonly stripe: Stripe) {}\n\n  async cancel(subscriptionId: string): Promise<void> {\n    await this.stripe.subscriptions.cancel(subscriptionId);\n  }",
+      "mark": [
+        2
+      ]
+    },
+    "note": "One case of the project's own suite. The benchmark does not check whether the output compiles or preserves behavior.",
+    "evidence": {
+      "file": "README.md",
+      "quote": "not whether it compiles or preserves behavior"
+    }
+  },
+  "limits": [
+    {
+      "title": "Not a production tool",
+      "detail": "It is a proof of concept",
+      "evidence": {
+        "file": "README.md",
+        "quote": "It is **not** a production tool:"
+      }
+    },
+    {
+      "title": "Slow by design",
+      "detail": "About 12 tokens/second on a CPU-only laptop",
+      "evidence": {
+        "file": "README.md",
+        "quote": "It is slow by design: about 12 tokens/second on a CPU-only laptop"
+      }
+    },
+    {
+      "title": "Small training set",
+      "detail": "18 distinct prompts behind 138 training rows",
+      "evidence": {
+        "file": "README.md",
+        "quote": "18 distinct prompts behind 138 training rows"
+      }
+    },
+    {
+      "title": "One self-authored suite",
+      "detail": "No frontier model has been run on its 30 cases",
+      "evidence": {
+        "file": "README.md",
+        "quote": "Results come from one self-authored 30-case suite. No frontier model has been run on it."
+      }
+    }
+  ],
+  "links": [
+    {
+      "text": "Quickstart",
+      "url": "#5-quickstart"
+    },
+    {
+      "text": "Results",
+      "url": "#3-measured-results"
+    },
+    {
+      "text": "How it was built",
+      "url": "#2-how-it-was-built-cold-staging-hot-burst"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="186" viewBox="0 0 420 186" role="img" aria-label="Architecture score, out of 100: Base model 58, Fine-tuned 74.8. It scores how code looks, not whether it compiles. An empty answer scores 50.">
+<title>Architecture score, out of 100: Base model 58, Fine-tuned 74.8. It scores how code looks, not whether it compiles. An empty answer scores 50.</title>
+<style>
+svg{font-family:'Segoe UI',Ubuntu,'Helvetica Neue',Arial,sans-serif}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}.rise{animation:rise .7s ease-out backwards}
+@keyframes bar{0%{transform:scaleX(0)}14%,100%{transform:none}}.bar{transform-origin:24px 0;animation:bar 9s ease-out infinite backwards}
+@media (prefers-color-scheme:light){.ui [fill="#08090c"]{fill:#ffffff}.ui [fill="#f2f5f9"]{fill:#1f2328}.ui [fill="#98a2b3"]{fill:#59636e}.ui [fill="#7d8696"]{fill:#656d76}.ui [stroke="#232833"]{stroke:#d1d9e0}.ui [fill="#151922"]{fill:#e6eaef}.ui [fill="#6b7588"]{fill:#6e7781}.ui [fill="#a78bfa"]{fill:#6d3fd4}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<g class="ui">
+<rect x=".5" y=".5" width="419" height="185" rx="10" fill="#08090c" stroke="#232833"/>
+<text x="24" y="38" font-size="16" fill="#f2f5f9" font-weight="600">Architecture score, out of 100</text>
+<text x="24" y="64" font-size="13" fill="#98a2b3">Base model</text><text x="396" y="64" font-size="15" fill="#98a2b3" text-anchor="end" font-weight="700">58</text>
+<rect x="24" y="72" width="372" height="8" rx="4" fill="#151922"/><rect class="bar" style="animation-delay:0s" x="24" y="72" width="215.8" height="8" rx="4" fill="#6b7588"/>
+<text x="24" y="98" font-size="13" fill="#98a2b3">Fine-tuned</text><text x="396" y="98" font-size="15" fill="#f2f5f9" text-anchor="end" font-weight="700">74.8</text>
+<rect x="24" y="106" width="372" height="8" rx="4" fill="#151922"/><rect class="bar" style="animation-delay:0.35s" x="24" y="106" width="278.3" height="8" rx="4" fill="#a78bfa"/>
+<text x="24" y="133" font-size="12" fill="#7d8696">It scores how code looks, not whether it compiles. An empty</text>
+<text x="24" y="150" font-size="12" fill="#7d8696">answer scores 50.</text>
+</g>
+</svg>

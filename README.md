@@ -1,5 +1,29 @@
 # Edge Clean Copilot (ECC)
 
+<!-- animated-readme:start -->
+<picture>
+  <source media="(max-width: 600px)" srcset="./assets/readme/hero-mobile.svg" />
+  <img src="./assets/readme/hero.svg" width="100%" alt="Edge Clean Copilot: A small language model that runs offline and refactors TypeScript snippets toward Clean Architecture." />
+</picture>
+
+<p align="center"><a href="#5-quickstart">Quickstart</a> · <a href="#3-measured-results">Results</a> · <a href="#2-how-it-was-built-cold-staging-hot-burst">How it was built</a></p>
+
+<picture>
+  <source media="(max-width: 600px)" srcset="./assets/readme/flow-mobile.svg" />
+  <img src="./assets/readme/flow.svg" width="100%" alt="Seed examples → Teacher pairs → LoRA → GGUF Q4_K_M" />
+</picture>
+
+<picture>
+  <source media="(max-width: 600px)" srcset="./assets/readme/metrics-mobile.svg" />
+  <img src="./assets/readme/metrics.svg" width="100%" alt="Architecture score, out of 100: Base model 58, Fine-tuned 74.8. It scores how code looks, not whether it compiles. An empty answer scores 50." />
+</picture>
+
+<picture>
+  <source media="(max-width: 600px)" srcset="./assets/readme/code-mobile.svg" />
+  <img src="./assets/readme/code.svg" width="100%" alt="The Stripe client stops being created inside the class. Input: benchmark case → Fine-tuned model, unedited excerpt. One case of the project&#x27;s own suite. The benchmark does not check whether the output compiles or preserves behavior." />
+</picture>
+<!-- animated-readme:end -->
+
 > **Proof of concept:** a small language model (Qwen2.5-Coder-1.5B-Instruct + LoRA) that runs offline as a GGUF file and refactors small TypeScript snippets toward Clean Architecture / DDD, plus a hexagonal CLI to drive it.
 
 [![Status](https://img.shields.io/badge/Status-Proof%20of%20Concept-yellow.svg)](docs/next-steps.md)
