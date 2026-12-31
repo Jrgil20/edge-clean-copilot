@@ -7,21 +7,6 @@
 </picture>
 
 <p align="center"><a href="#5-quickstart">Quickstart</a> · <a href="#3-measured-results">Results</a> · <a href="#2-how-it-was-built-cold-staging-hot-burst">How it was built</a></p>
-
-<picture>
-  <source media="(max-width: 600px)" srcset="./assets/readme/flow-mobile.svg" />
-  <img src="./assets/readme/flow.svg" width="100%" alt="Seed examples → Teacher pairs → LoRA → GGUF Q4_K_M" />
-</picture>
-
-<picture>
-  <source media="(max-width: 600px)" srcset="./assets/readme/metrics-mobile.svg" />
-  <img src="./assets/readme/metrics.svg" width="100%" alt="Architecture score, out of 100: Base model 58, Fine-tuned 74.8. It scores how code looks, not whether it compiles. An empty answer scores 50." />
-</picture>
-
-<picture>
-  <source media="(max-width: 600px)" srcset="./assets/readme/code-mobile.svg" />
-  <img src="./assets/readme/code.svg" width="100%" alt="The Stripe client stops being created inside the class. Input: benchmark case → Fine-tuned model, unedited excerpt. One case of the project&#x27;s own suite. The benchmark does not check whether the output compiles or preserves behavior." />
-</picture>
 <!-- animated-readme:end -->
 
 > **Proof of concept:** a small language model (Qwen2.5-Coder-1.5B-Instruct + LoRA) that runs offline as a GGUF file and refactors small TypeScript snippets toward Clean Architecture / DDD, plus a hexagonal CLI to drive it.
@@ -55,6 +40,13 @@ Known problems and the work to address them are listed in **[docs/next-steps.md]
 
 ## 2. How it was built: "Cold Staging, Hot Burst"
 
+<!-- animated-readme:start flow -->
+<picture>
+  <source media="(max-width: 600px)" srcset="./assets/readme/flow-mobile.svg" />
+  <img src="./assets/readme/flow.svg" width="100%" alt="Seed examples → Teacher pairs → LoRA → GGUF Q4_K_M" />
+</picture>
+<!-- animated-readme:end flow -->
+
 GPU time was available only in short windows on a shared NVIDIA DGX Spark (GB10). Everything that does not need a GPU was prepared on a laptop first:
 
 ```
@@ -78,6 +70,13 @@ GPU time was available only in short windows on a shared NVIDIA DGX Spark (GB10)
 ---
 
 ## 3. Measured results
+
+<!-- animated-readme:start metrics -->
+<picture>
+  <source media="(max-width: 600px)" srcset="./assets/readme/metrics-mobile.svg" />
+  <img src="./assets/readme/metrics.svg" width="100%" alt="Architecture score, out of 100: Base model 58, Fine-tuned 74.8. It scores how code looks, not whether it compiles. An empty answer scores 50." />
+</picture>
+<!-- animated-readme:end metrics -->
 
 Head-to-head run on the DGX Spark, same suite, same quantization (Q4_K_M), same `llama-server` settings, AST scoring engine. Evidence: [`evaluation/reports/spark-20261105T143540Z/`](evaluation/reports/spark-20261105T143540Z/RESULT.md).
 
@@ -183,6 +182,13 @@ python3 dataset/audit_dataset.py --typecheck   # duplicates, leakage, truncation
 Open [`notebooks/colab-workflow.ipynb`](notebooks/colab-workflow.ipynb) ([guide](notebooks/README.md)) to train `qwen2.5-coder-1.5b` (or `llama-3.2-3b`), export GGUF `Q4_K_M`, and optionally run the CAS benchmark on a free T4 GPU, persisting artifacts to Google Drive or Hugging Face Hub.
 
 ### 5.1 Refactor a file
+
+<!-- animated-readme:start code -->
+<picture>
+  <source media="(max-width: 600px)" srcset="./assets/readme/code-mobile.svg" />
+  <img src="./assets/readme/code.svg" width="100%" alt="The Stripe client stops being created inside the class. Input: benchmark case → Fine-tuned model, unedited excerpt. One case of the project&#x27;s own suite. The benchmark does not check whether the output compiles or preserves behavior." />
+</picture>
+<!-- animated-readme:end code -->
 
 Requires `llama-server` running the GGUF (default `http://127.0.0.1:8080`), or `--mock` to test without a model. `bin/` must be on your `PATH`.
 
