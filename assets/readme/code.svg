@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="500" viewBox="0 0 840 500" role="img" aria-label="The Stripe client stops being created inside the class. Input: benchmark case → Fine-tuned model, unedited excerpt. One case of the project&#x27;s own suite. The benchmark does not check whether the output compiles or preserves behavior.">
+<title>The Stripe client stops being created inside the class. Input: benchmark case → Fine-tuned model, unedited excerpt. One case of the project&#x27;s own suite. The benchmark does not check whether the output compiles or preserves behavior.</title>
+<style>
+svg{font-family:'Segoe UI',Ubuntu,'Helvetica Neue',Arial,sans-serif}
+@keyframes in{0%{opacity:0;transform:translateX(-8px)}4%,100%{opacity:1;transform:none}}.in{animation:in 12s ease-out infinite backwards}
+@keyframes mark{0%,8%{opacity:0}14%,100%{opacity:1}}.mark{animation:mark 12s ease-out infinite backwards}
+@media (prefers-color-scheme:light){.ui [fill="#08090c"]{fill:#ffffff}.ui [fill="#f2f5f9"]{fill:#1f2328}.ui [fill="#98a2b3"]{fill:#59636e}.ui [fill="#7d8696"]{fill:#656d76}.ui [stroke="#232833"]{stroke:#d1d9e0}.ui [fill="#0f1218"]{fill:#f6f8fa}.ui [fill="#a78bfa"]{fill:#6d3fd4}.ui [fill="#ff7b72"]{fill:#cf222e}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<g class="ui">
+<rect x=".5" y=".5" width="839" height="499" rx="10" fill="#08090c" stroke="#232833"/>
+<text x="30" y="38" font-size="16" fill="#f2f5f9" font-weight="600">The Stripe client stops being created inside the class</text>
+<text x="30" y="68" font-size="12" fill="#98a2b3" font-weight="600">Input: benchmark case</text>
+<rect x="30" y="78" width="780" height="200.2" rx="7" fill="#0f1218" stroke="#232833"/>
+<rect class="mark" style="animation-delay:0.00s" x="31" y="87.0" width="778" height="20.2" fill="#ff7b72" fill-opacity=".14"/>
+<text x="39" y="101.6" font-size="12.5" fill="#ff7b72" font-family="Consolas,'DejaVu Sans Mono',Menlo,monospace">−</text>
+<g class="in" style="animation-delay:0.00s"><text x="54" y="101.6" font-size="12.5" fill="#f2f5f9" font-family="Consolas,'DejaVu Sans Mono',Menlo,monospace">import Stripe from &#x27;stripe&#x27;;</text></g>
+<g class="in" style="animation-delay:0.24s"><text x="54" y="142.1" font-size="12.5" fill="#f2f5f9" font-family="Consolas,'DejaVu Sans Mono',Menlo,monospace">export class SubscriptionManager {</text></g>
+<rect class="mark" style="animation-delay:0.00s" x="31" y="147.7" width="778" height="20.2" fill="#ff7b72" fill-opacity=".14"/>
+<text x="39" y="162.3" font-size="12.5" fill="#ff7b72" font-family="Consolas,'DejaVu Sans Mono',Menlo,monospace">−</text>
+<g class="in" style="animation-delay:0.36s"><text x="69.5" y="162.3" font-size="12.5" fill="#f2f5f9" font-family="Consolas,'DejaVu Sans Mono',Menlo,monospace">private stripe = new Stripe(&#x27;sk_test_123&#x27;, { apiVersion: &#x27;2023-10-16&#x27; });</text></g>
+<g class="in" style="animation-delay:0.60s"><text x="69.5" y="202.8" font-size="12.5" fill="#f2f5f9" font-family="Consolas,'DejaVu Sans Mono',Menlo,monospace">async cancelCustomerSubscription(subId: string): Promise&lt;void&gt; {</text></g>
+<g class="in" style="animation-delay:0.72s"><text x="85" y="223.1" font-size="12.5" fill="#f2f5f9" font-family="Consolas,'DejaVu Sans Mono',Menlo,monospace">await this.stripe.subscriptions.cancel(subId);</text></g>
+<g class="in" style="animation-delay:0.84s"><text x="69.5" y="243.3" font-size="12.5" fill="#f2f5f9" font-family="Consolas,'DejaVu Sans Mono',Menlo,monospace">}</text></g>
+<g class="in" style="animation-delay:0.96s"><text x="54" y="263.6" font-size="12.5" fill="#f2f5f9" font-family="Consolas,'DejaVu Sans Mono',Menlo,monospace">}</text></g>
+<text x="30" y="308.25" font-size="12" fill="#a78bfa" font-weight="600">Fine-tuned model, unedited excerpt</text>
+<rect x="30" y="318.25" width="780" height="139.5" rx="7" fill="#0f1218" stroke="#232833"/>
+<g class="in" style="animation-delay:2.60s"><text x="54" y="341.8" font-size="12.5" fill="#f2f5f9" font-family="Consolas,'DejaVu Sans Mono',Menlo,monospace">export class StripeSubscriptionManager implements ISubscriptionService {</text></g>
+<rect class="mark" style="animation-delay:2.78s" x="31" y="347.5" width="778" height="20.2" fill="#a78bfa" fill-opacity=".14"/>
+<text x="39" y="362.1" font-size="12.5" fill="#a78bfa" font-family="Consolas,'DejaVu Sans Mono',Menlo,monospace">+</text>
+<g class="in" style="animation-delay:2.78s"><text x="69.5" y="362.1" font-size="12.5" fill="#f2f5f9" font-family="Consolas,'DejaVu Sans Mono',Menlo,monospace">constructor(private readonly stripe: Stripe) {}</text></g>
+<g class="in" style="animation-delay:3.14s"><text x="69.5" y="402.6" font-size="12.5" fill="#f2f5f9" font-family="Consolas,'DejaVu Sans Mono',Menlo,monospace">async cancel(subscriptionId: string): Promise&lt;void&gt; {</text></g>
+<g class="in" style="animation-delay:3.32s"><text x="85" y="422.8" font-size="12.5" fill="#f2f5f9" font-family="Consolas,'DejaVu Sans Mono',Menlo,monospace">await this.stripe.subscriptions.cancel(subscriptionId);</text></g>
+<g class="in" style="animation-delay:3.50s"><text x="69.5" y="443.1" font-size="12.5" fill="#f2f5f9" font-family="Consolas,'DejaVu Sans Mono',Menlo,monospace">}</text></g>
+<text x="30" y="479.75" font-size="12" fill="#7d8696">One case of the project&#x27;s own suite. The benchmark does not check whether the output compiles or preserves behavior.</text>
+</g>
+</svg>
